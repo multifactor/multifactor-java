@@ -8,7 +8,7 @@ People share their online accounts with your app through Multifactor, and your A
 <dependency>
   <groupId>com.multifactor</groupId>
   <artifactId>multifactor</artifactId>
-  <version>1.0.0</version>
+  <version>1.0.1</version>
 </dependency>
 ```
 
