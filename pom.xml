@@ -7,7 +7,7 @@
 
   <groupId>com.multifactor</groupId>
   <artifactId>multifactor</artifactId>
-  <version>0.1.0</version>
+  <version>1.0.0</version>
   <packaging>jar</packaging>
 
   <name>Multifactor</name>
@@ -146,6 +146,8 @@
               <publishingServerId>central</publishingServerId>
               <autoPublish>true</autoPublish>
               <waitUntil>published</waitUntil>
+              <!-- In seconds. Publishing took 17 minutes for the first release, and the plugin's own limit is 30. -->
+              <waitMaxTime>3600</waitMaxTime>
             </configuration>
           </plugin>
         </plugins>
