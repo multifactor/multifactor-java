@@ -190,6 +190,17 @@ class ApiTest {
     }
 
     @Test
+    void aCallThatCloudflareRefusesForItsIpAddressIsRateLimitedToo() {
+        need("MULTIFACTOR_TEST_API_KEY", "MULTIFACTOR_TEST_LIMITED_URL");
+        Multifactor limited = new Multifactor(new Multifactor.Options().apiKey(KEY).baseUrl(System.getenv("MULTIFACTOR_TEST_LIMITED_URL")).maxRetries(0));
+        MultifactorException error = assertThrows(MultifactorException.class, () -> limited.services.list(null));
+        assertEquals(429, error.status());
+        assertEquals("rate_limited", error.code());
+        assertEquals(ERRORS_PAGE + "#rate_limited", error.docsUrl());
+        assertEquals(java.time.Duration.ofSeconds(60), error.retryAfter());
+    }
+
+    @Test
     void aPortalIsMadeWithItsHalvesByTheSdkAlone() {
         Multifactor multifactor = sdk(KEY);
         Multifactor.CreatedPortal portal = built("POST /v1/portals",

@@ -253,10 +253,12 @@ public final class ApiClient {
         } catch (IOException | ClassCastException ignored) {
             // Not the API's shape: below.
         }
+        // One IP address that calls too often is refused before the API, which can then add no code.
+        boolean limited = status == 429;
         ObjectNode body = JSON.createObjectNode();
-        body.put("code", "http_" + status);
+        body.put("code", limited ? "rate_limited" : "http_" + status);
         body.put("message", "The API answered " + status + " without an error of its own.");
-        body.put("docs_url", ERRORS_PAGE);
+        body.put("docs_url", limited ? ERRORS_PAGE + "#rate_limited" : ERRORS_PAGE);
         return new MultifactorException(status, body, wait);
     }
 
